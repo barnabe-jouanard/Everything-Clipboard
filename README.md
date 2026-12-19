@@ -1,9 +1,9 @@
 # 📋 Everything Clipboard (ClipSync v2.0)
 
 [![Website](https://img.shields.io/badge/website-everything--clipboard.com-2563EB?style=for-the-badge)](https://www.everything-clipboard.com/)
-[![Release](https://img.shields.io/github/v/release/Clascheurduturfu/Everything-Clipboard?style=for-the-badge&color=7C3AED)](https://github.com/Clascheurduturfu/Everything-Clipboard/releases)
+[![Release](https://img.shields.io/github/v/release/barnabe-jouanard/Everything-Clipboard?style=for-the-badge&color=7C3AED)](https://github.com/barnabe-jouanard/Everything-Clipboard/releases)
 [![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20iOS-blue?style=for-the-badge&color=2563EB)](https://www.everything-clipboard.com/)
-[![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge&color=059669)](https://github.com/Clascheurduturfu/Everything-Clipboard/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge&color=059669)](https://github.com/barnabe-jouanard/Everything-Clipboard/blob/main/LICENSE)
 [![Security](https://img.shields.io/badge/security-AES--256--GCM-orange?style=for-the-badge&color=D97706)](#-security-architecture)
 
 **Everything Clipboard** (ClipSync) is a secure, cross-platform, self-hostable utility that instantly synchronizes your clipboard text and **high-resolution images (up to 16 MB)** across **Android, Windows, macOS, Linux, and iOS** devices.
@@ -69,7 +69,7 @@ Everything Clipboard uses a strict zero-trust model:
 
 ### 1. Download & Install
 
-Download official v2.0 packages from **[everything-clipboard.com](https://www.everything-clipboard.com/)** (ready-to-use installers + managed relay) or the [GitHub Releases](https://github.com/Clascheurduturfu/Everything-Clipboard/releases) page:
+Download official v2.0 packages from **[everything-clipboard.com](https://www.everything-clipboard.com/)** (ready-to-use installers + managed relay) or the [GitHub Releases](https://github.com/barnabe-jouanard/Everything-Clipboard/releases) page:
 
 - **Windows**: Install from the [Microsoft Store](https://apps.microsoft.com/detail/9NM290667HZM) or download portable [`ClipSync.zip`](https://www.everything-clipboard.com/account).
 - **macOS**: Download [`ClipSync.dmg`](https://www.everything-clipboard.com/account), drag it to `/Applications`, and open.

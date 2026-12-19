@@ -1,6 +1,6 @@
 # 📱 ClipSync for iOS
 
-Native iOS companion app for [Everything Clipboard](https://github.com/Clascheurduturfu/Everything-Clipboard).
+Native iOS companion app for [Everything Clipboard](https://github.com/barnabe-jouanard/Everything-Clipboard).
 
 ## Features
 
