@@ -26,7 +26,7 @@ import zipfile
 
 import certifi
 
-REPO = "Clascheurduturfu/Everything-Clipboard"
+REPO = "barnabe-jouanard/Everything-Clipboard"
 MANIFEST_PATH = "desktop-client/build-output/latest.json"
 CHANNELS = ("main", "preview")
 # Overridable so the full download/install path can be tested locally.
