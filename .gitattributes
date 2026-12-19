@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Mark HyperFrames promo/brag HTML compositions as vendored for GitHub language stats
+brag/** linguist-vendored
+promo/** linguist-vendored
