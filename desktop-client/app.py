@@ -66,7 +66,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger("clipsync")
 
-APP_VERSION = "2.0"
+APP_VERSION = "2.0.1"
 _IS_MACOS = platform.system() == "Darwin"
 _IS_LINUX = platform.system() == "Linux"
 

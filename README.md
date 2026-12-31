@@ -1,113 +1,60 @@
-# 📋 Everything Clipboard (ClipSync v2.0)
+<p align="center"><img src="desktop-client/assets/clipsync.png" width="112" alt="Everything Clipboard rounded icon"></p>
 
-[![Website](https://img.shields.io/badge/website-everything--clipboard.com-2563EB?style=for-the-badge)](https://www.everything-clipboard.com/)
-[![Release](https://img.shields.io/github/v/release/barnabe-jouanard/Everything-Clipboard?style=for-the-badge&color=7C3AED)](https://github.com/barnabe-jouanard/Everything-Clipboard/releases)
-[![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20iOS-blue?style=for-the-badge&color=2563EB)](https://www.everything-clipboard.com/)
-[![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge&color=059669)](https://github.com/barnabe-jouanard/Everything-Clipboard/blob/main/LICENSE)
-[![Security](https://img.shields.io/badge/security-AES--256--GCM-orange?style=for-the-badge&color=D97706)](#-security-architecture)
+<h1 align="center">Everything Clipboard</h1>
 
-**Everything Clipboard** (ClipSync) is a secure, cross-platform, self-hostable utility that instantly synchronizes your clipboard text and **high-resolution images (up to 16 MB)** across **Android, Windows, macOS, Linux, and iOS** devices.
+<p align="center">Cross-platform clipboard sync for text and high-res images up to 16 MB.<br>End-to-end encrypted with AES-256-GCM and self-hostable on your own relay.</p>
 
-> **Looking for a ready-to-use solution?** Head to **[everything-clipboard.com](https://www.everything-clipboard.com/)** for pre-built installers across all 5 platforms, official **Google Play** and **Microsoft Store** links, and the managed end-to-end encrypted relay — no server setup or build tools required.
+<p align="center">
+  <a href="https://github.com/barnabe-jouanard/Everything-Clipboard/releases"><img src="https://img.shields.io/badge/version-v2.0.1-2563EB" alt="Version v2.0.1"></a>
+  <img src="https://img.shields.io/badge/platforms-Android%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20iOS-0D9488" alt="Platforms">
+  <img src="https://img.shields.io/badge/encryption-AES--256--GCM-D97706" alt="AES-256-GCM encryption">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+  <a href="https://buymeacoffee.com/clascheur" rel="nofollow"><img src="https://img.shields.io/badge/Buy_Me_A_Coffee-clascheur-ffdd00?logo=buymeacoffee&amp;logoColor=000" alt="Buy Me A Coffee"></a>
+</p>
 
-No proprietary cloud lock-in. No unencrypted data. Just copy on one device, and paste on another in milliseconds.
+<p align="center"><a href="#what-it-does">Features</a> · <a href="#get-started">Get started</a> · <a href="#how-it-works">How it works</a> · <a href="#self-host-the-relay">Self-host</a> · <a href="#build-from-source">Build</a> · <a href="#license">License</a></p>
 
----
+> **Latest release (`v2.0.1`):** Migrates the desktop in-app updater to `barnabe-jouanard/Everything-Clipboard` alongside the v2.0 16 MB image sync, `cs_chunk:v1` chunking protocol, and Host Mode relay. See [GitHub Releases](https://github.com/barnabe-jouanard/Everything-Clipboard/releases) or [everything-clipboard.com](https://www.everything-clipboard.com/).
 
-## ✨ Features in v2.0
+## What it does
 
-- 🖼️ **16 MB High-Resolution Image Sync**: Seamlessly sync screenshots, photos, and graphic assets between all your devices with raw pixel fidelity.
-- ⚡ **Adaptive 512 KiB Chunking Protocol (`cs_chunk:v1`)**: High-res images and large payloads stream in 512 KiB chunks over WebSockets, bypassing mobile memory limits, proxy size caps, and packet loss with out-of-order SHA-256 verification.
-- ⚡ **Fast Single-Pass Image Processing**: Images up to 16 MB stream completely untouched. Images exceeding 16 MB are downscaled in under 200ms to preserve responsiveness.
-- 🔒 **Client-Side Zero-Trust Encryption**: Everything is encrypted *before* leaving your device using **AES-256-GCM** with a **PBKDF2-derived 256-bit key (200,000 iterations)**. The relay server only sees opaque encrypted frames.
-- 📶 **Smart Bandwidth Control**: Consolidated **"Images on Wi-Fi Only"** toggle to prevent mobile data consumption when on cellular networks.
-- 💻 **Zero-Config Local Mode & Built-in Relay**: Turn any desktop client into the relay server with a single click using **Host Mode** (runs an embedded local WebSocket server).
-- 📱 **Modern Android Integration (targetSdk 35)**:
-  - Compliant with Android 15/16 security rules using `FOREGROUND_SERVICE_DATA_SYNC`.
-  - **Quick Settings Tile** & persistent notification actions for instant one-tap sync.
-  - **Floating Launcher Bubble** for effortless clipboard broadcasting over any app without manual app switching.
-  - Sensitive clipboard flagging to prevent third-party keyboard history leakage.
-- 🔄 **Desktop In-App Updater**: Windows, macOS, and portable Linux clients automatically check and stage seamless updates from the release channels.
+- **Sync clipboard text and 16 MB images** across Android, Windows, macOS, Linux, and iOS in milliseconds.
+- **Stream large payloads reliably** using 512 KiB `cs_chunk:v1` WebSocket chunks with out-of-order SHA-256 verification.
+- **Encrypt everything client-side** with AES-256-GCM and a PBKDF2-derived 256-bit key (200,000 HMAC-SHA256 iterations).
+- **Turn any desktop into the relay** with one-click Host Mode for zero-config local LAN syncing.
+- **Protect mobile data** with the Wi-Fi-only image sync toggle and Android sensitive-clipboard flagging.
+- **Broadcast effortlessly on Android** via Quick Settings Tile, persistent notification action, or floating bubble.
+- **Update standalone desktop builds in-app** with SHA-256 verification from GitHub Releases (Stable and Preview channels).
 
----
+| Component | Distribution | Status |
+| :--- | :--- | :--- |
+| **Windows** | [Microsoft Store](https://apps.microsoft.com/detail/9NM290667HZM) · portable `ClipSync.zip` | Stable (`v2.0.1`) |
+| **macOS** | `ClipSync.dmg` (universal2) | Stable (`v2.0.1`) |
+| **Linux** | `ClipSync-linux.deb` · portable `ClipSync-linux.tar.gz` | Source / release |
+| **Android** | [Google Play](https://play.google.com/store/apps/details?id=com.clipsync) · `ClipSync.apk` | Stable (`targetSdk 35`) |
+| **iOS** | `ClipSync-ios.ipa` (AltStore / Sideloadly / TrollStore) | Source build |
+| **Relay Server** | FastAPI WebSocket server (`server-standalone/`) | Self-hostable |
 
-## 🔒 Security Architecture
+## Get started
 
-Everything Clipboard uses a strict zero-trust model:
+1. Download installers from **[everything-clipboard.com](https://www.everything-clipboard.com/)** or [GitHub Releases](https://github.com/barnabe-jouanard/Everything-Clipboard/releases).
+2. On desktop, open **Preferences** from the system tray / menu bar and enter your **Server URL** (e.g. `wss://relay.everything-clipboard.online` or `ws://<lan-ip>:8000`), **Room ID**, and **Encryption Passphrase**.
+3. Alternatively, enable **Host Mode** on one desktop client and connect your other devices to `ws://<host-ip>:8000`.
+4. On Android, enter the same credentials, tap **Connect**, enable **Run in Background**, and broadcast via the Quick Settings tile, notification button, or floating bubble.
 
-1. **Passphrase Derivation**: Your shared secret key is stretched locally using **PBKDF2 with 200,000 iterations (HMAC-SHA256)** to derive a cryptographically strong 256-bit AES key.
-2. **Authenticated Encryption**: Every payload is encrypted client-side using **AES-256-GCM** with a unique 12-byte initialization vector (IV) per message.
-3. **Payload Structure (v2)**:
-   - **Text**:
-     ```json
-     {
-       "v": 2,
-       "id": "7b8a...",
-       "device_name": "MacBook Pro",
-       "content": "Synchronized clipboard text"
-     }
-     ```
-   - **Image**:
-     ```json
-     {
-       "v": 2,
-       "id": "9c1e...",
-       "device_name": "Windows PC",
-       "type": "image",
-       "mime": "image/png",
-       "data": "<base64 encoded image>",
-       "sha256": "4a12...",
-       "w": 1920,
-       "h": 1080
-     }
-     ```
-4. **Relay Server**: The FastAPI backend functions as an oblivious relay. Room routing is identified solely by the SHA-256 hash of your secret Room ID. The server never possesses your encryption passphrase and cannot decrypt, read, or persist any clip data.
+## How it works
 
----
+```mermaid
+flowchart LR
+  A["Device A (Copy)"] --> B["PBKDF2 + AES-256-GCM"]
+  B --> C["512 KiB Chunks (cs_chunk:v1)"]
+  C --> D["Oblivious Relay (SHA-256 Room Hash)"]
+  D --> E["Device B (Verify & Decrypt)"]
+```
 
-## 🚀 Getting Started
+The relay only routes opaque encrypted frames by SHA-256 room hash — it never holds your passphrase and cannot read or persist clip contents.
 
-### 1. Download & Install
-
-Download official v2.0 packages from **[everything-clipboard.com](https://www.everything-clipboard.com/)** (ready-to-use installers + managed relay) or the [GitHub Releases](https://github.com/barnabe-jouanard/Everything-Clipboard/releases) page:
-
-- **Windows**: Install from the [Microsoft Store](https://apps.microsoft.com/detail/9NM290667HZM) or download portable [`ClipSync.zip`](https://www.everything-clipboard.com/account).
-- **macOS**: Download [`ClipSync.dmg`](https://www.everything-clipboard.com/account), drag it to `/Applications`, and open.
-- **Linux**: Download [`ClipSync-linux.deb`](https://www.everything-clipboard.com/account) (Debian/Ubuntu/Zorin) or [`ClipSync-linux.tar.gz`](https://www.everything-clipboard.com/account) (universal portable bundle with `./install.sh`).
-- **Android**: Install from [Google Play](https://play.google.com/store/apps/details?id=com.clipsync) or download [`ClypSync.apk`](https://www.everything-clipboard.com/account).
-- **iOS**: Install [`ClipSync-ios.ipa`](https://www.everything-clipboard.com/account) via AltStore, Sideloadly, or TrollStore.
-
----
-
-## 🛠️ Configuration
-
-### Desktop Client (Windows, macOS & Linux)
-
-ClipSync runs unobtrusively in your system tray / menu bar:
-- **Relay Server Mode**: Connect to any public or self-hosted Everything Clipboard relay server:
-  1. Set **Server URL** (e.g. `wss://relay.everything-clipboard.online` or `ws://192.168.1.50:8000`).
-  2. Enter your shared **Room ID** and **Encryption Passphrase**.
-  3. Toggle **Sync Images** and configure **Images on Wi-Fi only** according to your network needs.
-- **Host Server Mode**: Turn your desktop client into the local room relay!
-  1. Switch to the **Hosting** tab in Preferences and toggle Host Mode on.
-  2. Connect your other devices using `ws://<your-computer-ip>:8000`.
-
-### Android Client
-
-1. Open the **Everything Clipboard** app.
-2. Enter the **Server URL**, **Room ID**, and **Encryption Passphrase**.
-3. Tap **Connect**.
-4. Enable **Run in Background** to start the foreground data-sync service.
-5. **Broadcasting Clips**: Due to modern Android background clipboard security restrictions, use:
-   - The **Quick Settings Tile** in your notification shade.
-   - The **"Send Clipboard"** action directly on the persistent notification.
-   - The **Floating Bubble** widget for instantaneous one-tap capture without leaving your current app.
-
----
-
-## 💻 Running the Relay Server (Self-Hosting)
-
-You can self-host your own lightweight FastAPI WebSocket relay server:
+## Self-host the relay
 
 ```bash
 cd server-standalone
@@ -115,7 +62,7 @@ pip install -r requirements.txt
 uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
-Or deploy with Docker:
+Or run with Docker:
 
 ```bash
 cd server-standalone
@@ -123,50 +70,41 @@ docker build -t everything-clipboard-server .
 docker run -d -p 8000:8000 everything-clipboard-server
 ```
 
-*Note: For self-hosted servers with image sync enabled, ensure WebSocket frame limits are set to 32 MiB (`ws_max_size=33554432`).*
+*For 16 MB image sync, configure WebSocket frame limits to 32 MiB (`ws_max_size=33554432`).*
 
----
+## Build from source
 
-## 🔨 Building From Source
+1. **Desktop (Windows, macOS, Linux)** — Python 3.9+ and PyInstaller:
+   ```bash
+   cd desktop-client
+   pip install -r requirements.txt
+   build_windows.bat                 # Windows zip + manifest
+   ./build_macos.sh && ./build_dmg.sh # macOS universal2 app + DMG
+   ./build_linux.sh                  # Linux .tar.gz + .deb
+   ```
+   On Debian/Ubuntu, install `python3-tk` (and `wl-clipboard` on pure Wayland) when running from source.
 
-### Android App
-Requires JDK 17+ and Android SDK (targetSdk 35, compileSdk 35):
-```bash
-cd android-app
-# Build signed Release APK
-./gradlew assembleRelease
-# Build Google Play App Bundle (.aab)
-./gradlew bundleRelease
-```
+2. **Android** — JDK 17+ and Android SDK (`compileSdk 35`, `targetSdk 35`):
+   ```bash
+   cd android-app
+   ./gradlew assembleRelease   # signed APK
+   ./gradlew bundleRelease     # Play Store AAB
+   ```
 
-### Desktop Client
-Requires Python 3.9+ and PyInstaller:
-```bash
-cd desktop-client
-pip install -r requirements.txt
+3. **iOS** — macOS and XcodeGen:
+   ```bash
+   cd ios-app
+   xcodegen generate
+   xcodebuild -project ClipSync.xcodeproj -scheme ClipSync -configuration Release
+   ```
 
-# Windows standalone executable:
-build_windows.bat
+| Read more | Purpose |
+| :--- | :--- |
+| [ROADMAP.md](ROADMAP.md) | Planned improvements and open milestones |
+| [RELEASE_RC6.md](RELEASE_RC6.md) | Desktop updater and Preferences save/close notes |
+| [RELEASE_RC4.md](RELEASE_RC4.md) | Privacy, relay, and security hardening notes |
+| [ios-app/README.md](ios-app/README.md) | iOS companion build and sideloading notes |
 
-# macOS Application bundle & DMG:
-./build_macos.sh
-./build_dmg.sh
+## License
 
-# Linux portable tarball (.tar.gz) & Debian package (.deb):
-./build_linux.sh
-```
-On Debian/Ubuntu when running directly from Python source, install `python3-tk` if your system Python omits Tkinter (and optionally `wl-clipboard` on pure Wayland compositors such as KDE Plasma, Sway, or Hyprland).
-
-### iOS App
-Requires macOS and XcodeGen:
-```bash
-cd ios-app
-xcodegen generate
-xcodebuild -project ClipSync.xcodeproj -scheme ClipSync -configuration Release
-```
-
----
-
-## 📄 License
-
-This project is open source and licensed under the [MIT License](LICENSE).
+Released under the **MIT License**.

@@ -15,10 +15,10 @@ Set-Location $PSScriptRoot
 $app = "build-output\windows\ClipSync"
 if (-not (Test-Path "$app\ClipSync.exe")) { throw "Run build_windows.bat first: $app\ClipSync.exe is missing." }
 
-# 2.0-rc.7 -> 2.0.7.0 (the Store requires the fourth part to be 0)
+# 2.0-rc.7 -> 2.0.7.0, 2.0.1 -> 2.0.1.0 (the Store requires the fourth part to be 0)
 $appVersion = (Select-String -Path app.py -Pattern '^APP_VERSION = "(.+)"').Matches[0].Groups[1].Value
-if ($appVersion -notmatch '^(\d+)\.(\d+)(?:-rc\.(\d+))?$') { throw "Unexpected APP_VERSION '$appVersion'" }
-$build = if ($Matches[3]) { $Matches[3] } else { 0 }
+if ($appVersion -notmatch '^(\d+)\.(\d+)(?:\.(\d+))?(?:-rc\.(\d+))?$') { throw "Unexpected APP_VERSION '$appVersion'" }
+$build = if ($Matches[4]) { $Matches[4] } elseif ($Matches[3]) { $Matches[3] } else { 0 }
 $msixVersion = "$($Matches[1]).$($Matches[2]).$build.0"
 
 $sdk = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\makeappx.exe" | Sort-Object FullName | Select-Object -Last 1
